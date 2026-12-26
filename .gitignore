@@ -1,0 +1,22 @@
+# IDE project files
+.idea/
+*.iml
+.vscode/
+bin/
+out/
+gen/
+
+# Build files
+build/
+.gradle/
+*.jar
+!mods/*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Game runtime files
+steam_appid.txt
+latest-crash.log
+
+# System files
+.DS_Store
+Thumbs.db

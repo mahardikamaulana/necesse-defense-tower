@@ -1,0 +1,60 @@
+[object]
+defensetowerfrost_t1=Torre de Gelo I
+defensetowerfrost_t2=Torre de Gelo II
+defensetowerfrost_t3=Torre de Gelo III
+defensetowerfire_t1=Torre de Fogo I
+defensetowerfire_t2=Torre de Fogo II
+defensetowerfire_t3=Torre de Fogo III
+defensetowerpoison_t1=Torre de Veneno I
+defensetowerpoison_t2=Torre de Veneno II
+defensetowerpoison_t3=Torre de Veneno III
+defensetowercannonball_t1=Torre de Canhão I
+defensetowercannonball_t2=Torre de Canhão II
+defensetowercannonball_t3=Torre de Canhão III
+defensetowermagic_t1=Torre Mágica I
+defensetowermagic_t2=Torre Mágica II
+defensetowermagic_t3=Torre Mágica III
+defensetowerbullet_t1=Torre de Balas I
+defensetowerbullet_t2=Torre de Balas II
+defensetowerbullet_t3=Torre de Balas III
+defensetowerstorm_t1=Torre de Tempestade I
+defensetowerstorm_t2=Torre de Tempestade II
+defensetowerstorm_t3=Torre de Tempestade III
+defensetowervortex_t1=Torre de Vórtice I
+defensetowervortex_t2=Torre de Vórtice II
+defensetowervortex_t3=Torre de Vórtice III
+defensetowerweb_t1=Torre de Teias I
+defensetowerweb_t2=Torre de Teias II
+defensetowerweb_t3=Torre de Teias III
+defensetowersanctuary_t1=Torre Santuário I
+defensetowersanctuary_t2=Torre Santuário II
+defensetowersanctuary_t3=Torre Santuário III
+
+[item]
+anyincursionbar=Aço Noturno/Aranita
+anydeepbar=Qualquer barra de bioma profundo
+
+[itemtooltip]
+defensetowertip=Uma torre para ajudar a defender sua base! (também funciona como um farol)
+
+[defensetower]
+attackstats=Dano: <damage>
+attacktype=Tipo de Dano: <type>
+attackspeed=Velocidade de Ataque: <speed>/seg
+rangestats=Distância de ataque: <range> blocos
+pressshift=Pressione [input=invquickmove] para mostrar mais detalhes
+type_frost=Gelo
+type_fire=Fogo
+type_poison=Veneno
+type_cannonball=Explosão
+type_magic=Magia
+type_bullet=Bala
+type_storm=Raio
+type_vortex=Vórtice
+type_web=Teia
+effect_storm=Atinge até <amount> inimigos, mais fraco a cada salto
+effect_vortex=Puxa inimigos a até <amount> blocos
+effect_web=Teias por disparo: <amount>, deixam os inimigos lentos
+healstats=Cura <percent>% da vida máxima a cada <seconds> seg
+healrange=Distância de cura: <range> blocos
+healnostack=Várias dessas torres não curam mais rápido

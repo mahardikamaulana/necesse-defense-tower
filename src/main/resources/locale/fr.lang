@@ -1,0 +1,60 @@
+[object]
+defensetowerfrost_t1=Tour de givre I
+defensetowerfrost_t2=Tour de givre II
+defensetowerfrost_t3=Tour de givre III
+defensetowerfire_t1=Tour de feu I
+defensetowerfire_t2=Tour de feu II
+defensetowerfire_t3=Tour de feu III
+defensetowerpoison_t1=Tour de poison I
+defensetowerpoison_t2=Tour de poison II
+defensetowerpoison_t3=Tour de poison III
+defensetowercannonball_t1=Tour à canon I
+defensetowercannonball_t2=Tour à canon II
+defensetowercannonball_t3=Tour à canon III
+defensetowermagic_t1=Tour magique I
+defensetowermagic_t2=Tour magique II
+defensetowermagic_t3=Tour magique III
+defensetowerbullet_t1=Tour à balles I
+defensetowerbullet_t2=Tour à balles II
+defensetowerbullet_t3=Tour à balles III
+defensetowerstorm_t1=Tour de tempête I
+defensetowerstorm_t2=Tour de tempête II
+defensetowerstorm_t3=Tour de tempête III
+defensetowervortex_t1=Tour de vortex I
+defensetowervortex_t2=Tour de vortex II
+defensetowervortex_t3=Tour de vortex III
+defensetowerweb_t1=Tour de toiles I
+defensetowerweb_t2=Tour de toiles II
+defensetowerweb_t3=Tour de toiles III
+defensetowersanctuary_t1=Tour sanctuaire I
+defensetowersanctuary_t2=Tour sanctuaire II
+defensetowersanctuary_t3=Tour sanctuaire III
+
+[item]
+anyincursionbar=Acier nocturne/Arachnite
+anydeepbar=N'importe quel lingot de biome profond
+
+[itemtooltip]
+defensetowertip=Une tour pour vous aider à défendre votre base! (aussi un phare)
+
+[defensetower]
+attackstats=Dégâts: <damage>
+attacktype=Type de dégâts: <type>
+attackspeed=Vitesse d'attaque: <speed>/sec
+rangestats=Distance d'attaque: <range> tuiles
+pressshift=Appuyez sur [input=invquickmove] pour afficher plus de détails
+type_frost=Givre
+type_fire=Feu
+type_poison=Poison
+type_cannonball=Explosion
+type_magic=Magie
+type_bullet=Balle
+type_storm=Foudre
+type_vortex=Vortex
+type_web=Toile
+effect_storm=Touche jusqu'à <amount> ennemis, plus faible à chaque saut
+effect_vortex=Attire les ennemis à <amount> tuiles
+effect_web=Toiles par tir: <amount>, ralentissent les ennemis
+healstats=Soigne <percent>% de la santé max toutes les <seconds> sec
+healrange=Distance de soin: <range> tuiles
+healnostack=Plusieurs de ces tours ne soignent pas plus vite

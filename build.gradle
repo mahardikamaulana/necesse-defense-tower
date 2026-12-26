@@ -1,0 +1,220 @@
+plugins {
+    id 'java'
+    id 'eclipse'
+}
+
+// Change the values below this to your mod's values
+// To change the project name, edit settings.gradle
+project.ext.modID = "xeraphire.defensetower3" // The unique id of your mod (lowercase, letters/numbers/dots)
+project.ext.modName = "Defense Tower 3.0" // The display name of your mod
+project.ext.modVersion = "3.0.0" // Your current build's version
+project.ext.gameVersion = "1.4.1" // The target game version
+project.ext.modDescription = "Ten kinds of towers in three tiers that defend your base. Based on Defense Tower 2.0 by Wildwasabi and the original by Chipmunks."
+project.ext.author = "Xeraphire"
+project.ext.clientside = false
+
+// The other mod dependencies of this mod (uncomment if needed)
+// project.ext.modDependencies = ["other.modid1", "other.modid2"]
+// project.ext.modOptionalDependencies = ["customsettingslib"]
+
+// Path to game install directory (cross-platform detection)
+def defaultGameDirectory = {
+    def os = System.getProperty("os.name").toLowerCase()
+    if (os.contains("mac")) {
+        return System.getProperty("user.home") + "/Library/Application Support/Steam/steamapps/common/Necesse/Necesse.app/Contents/Resources"
+    } else if (os.contains("win")) {
+        return "C:/Program Files (x86)/Steam/steamapps/common/Necesse"
+    } else {
+        return System.getProperty("user.home") + "/.local/share/Steam/steamapps/common/Necesse"
+    }
+}()
+
+def gameDirectory = project.findProperty("gameDirectory") ?: defaultGameDirectory
+
+// =================================================
+// ========== DO NOT EDIT BELOW THIS LINE ==========
+// =================================================
+
+def jarName = "${project.ext.modName.replace(" ", "")}-${project.ext.gameVersion}-${project.ext.modVersion}"
+
+group project.ext.modID
+version project.ext.modVersion
+
+setSourceCompatibility(JavaVersion.VERSION_17)
+setTargetCompatibility(JavaVersion.VERSION_17)
+
+repositories {
+    mavenCentral()
+}
+
+configurations {
+    libDepends
+}
+
+sourceSets.main.resources.destinationDirectory.set(file("build/mod/resources/"))
+sourceSets.main.java.destinationDirectory.set(file("build/mod/"))
+sourceSets.main.compileClasspath += configurations.libDepends
+def buildLocation = "build/jar/"
+
+compileJava.options.encoding = "UTF-8"
+
+if (!file(gameDirectory + "/Necesse.jar").exists()) {
+    throw new Exception("Could not find game install directory at " + gameDirectory + ". Make sure it is correct in build.gradle file or pass -PgameDirectory=...")
+}
+
+dependencies {
+    implementation files(gameDirectory + "/Necesse.jar")
+    implementation fileTree(gameDirectory + "/lib/")
+    implementation fileTree("./mods/") // Add all mods located in local mods folder
+
+    // Add any third party library dependencies using libDepends to package them into the mod jar:
+    // libDepends group: 'com.google.guava', name: 'guava', version: '31.1-jre'
+    // libDepends files("path/to/library/jar.jar")
+}
+
+task createAppID {
+    group "necesse"
+    description "Creates steam_appid.txt file"
+
+    doLast {
+        file("steam_appid.txt").text = "1169040"
+    }
+}
+
+task createModInfoFile {
+    group "necesse"
+    description "Creates the mod info file"
+
+    def modInfoFile = file("${layout.buildDirectory.get()}/mod/mod.info")
+
+    doLast {
+        modInfoFile.parentFile.mkdirs()
+
+        def escape = { String str ->
+            str.replace("\\", "\\\\").replace(",", "\\,").replace("}", "\\}").replace("{", "\\{")
+        }
+
+        def content = new StringBuilder()
+        content.append("{\n")
+        content.append("\tid = ${project.ext.modID},\n")
+        content.append("\tname = ${escape(project.ext.modName)},\n")
+        content.append("\tversion = ${project.ext.modVersion},\n")
+        content.append("\tgameVersion = ${project.ext.gameVersion},\n")
+        content.append("\tauthor = ${escape(project.ext.author)},\n")
+        content.append("\tdescription = ${escape(project.ext.modDescription)},\n")
+        content.append("\tclientside = ${project.ext.clientside}")
+        if (project.ext.has("modDependencies") && project.ext.modDependencies) {
+            content.append(",\n\tdependencies = [${project.ext.modDependencies.join(', ')}]")
+        }
+        if (project.ext.has("modOptionalDependencies") && project.ext.modOptionalDependencies) {
+            content.append(",\n\toptionalDependencies = [${project.ext.modOptionalDependencies.join(', ')}]")
+        }
+        content.append("\n}\n")
+
+        modInfoFile.text = content.toString()
+        println "Created mod info file at ${modInfoFile.absolutePath}"
+    }
+}
+
+classes.dependsOn("createModInfoFile")
+
+task runClient(type: JavaExec) {
+    group "necesse"
+    description "Run client with current mod"
+    dependsOn "buildModJar", "createAppID"
+
+    classpath = files(gameDirectory + "/Necesse.jar")
+
+    mainClass = "StartSteamClient"
+    jvmArgs "-Xms512m", "-Xmx4G", "-XX:+UnlockExperimentalVMOptions", "-XX:+UseG1GC", "-XX:G1NewSizePercent=20", "-XX:G1ReservePercent=20", "-XX:MaxGCPauseMillis=50", "-XX:G1HeapRegionSize=32M"
+    args "-dev", "-mod \"${buildLocation}\""
+}
+
+task runDevClient(type: JavaExec) {
+    group "necesse"
+    description "Run client with dev cheats enabled"
+    dependsOn "buildModJar", "createAppID"
+
+    classpath = files(gameDirectory + "/Necesse.jar")
+
+    mainClass = "StartSteamClient"
+    jvmArgs "-Xms512m", "-Xmx4G", "-XX:+UnlockExperimentalVMOptions", "-XX:+UseG1GC", "-XX:G1NewSizePercent=20", "-XX:G1ReservePercent=20", "-XX:MaxGCPauseMillis=50", "-XX:G1HeapRegionSize=32M"
+    args "-dev 1", "-mod \"${buildLocation}\""
+}
+
+task runServer(type: JavaExec) {
+    group "necesse"
+    description "Run server with current mod"
+    dependsOn "buildModJar"
+
+    classpath = files(gameDirectory + "/Server.jar")
+
+    mainClass = "StartDesktopServer"
+    jvmArgs "-Xms512m", "-Xmx4G", "-XX:+UnlockExperimentalVMOptions", "-XX:+UseG1GC", "-XX:G1NewSizePercent=20", "-XX:G1ReservePercent=20", "-XX:MaxGCPauseMillis=50", "-XX:G1HeapRegionSize=32M"
+    args "-mod \"${buildLocation}\""
+}
+
+task buildModJar(type: Jar) {
+    group "necesse"
+    description "Generates the mod jar into the build folder"
+    dependsOn "classes"
+
+    doFirst {
+        fileTree(dir: buildLocation).exclude("${jarName}.jar", "preview.png").each { delete it }
+    }
+
+    from "build/mod/"
+    from("src/main/resources") {
+        into "resources"
+    }
+    from configurations.libDepends.collect { it.isDirectory() ? it : zipTree(it) }
+
+    archiveFileName = "${jarName}.jar"
+    destinationDirectory = file(buildLocation)
+
+    doLast {
+        if (file("src/main/resources/preview.png").exists()) {
+            copy {
+                from "src/main/resources/preview.png"
+                into buildLocation
+            }
+        }
+    }
+}
+
+task copyMod(type: Copy) {
+    group "necesse"
+    description "Copies the compiled mod jar to the game's mods folder"
+    dependsOn "buildModJar"
+
+    def modsDir = {
+        def os = System.getProperty("os.name").toLowerCase()
+        def userHome = System.getProperty("user.home")
+        if (os.contains("mac")) {
+            return file("${userHome}/Library/Application Support/Necesse/mods")
+        } else if (os.contains("win")) {
+            return file("${userHome}/AppData/Roaming/Necesse/mods")
+        } else {
+            return file("${userHome}/.config/Necesse/mods")
+        }
+    }()
+
+    doFirst {
+        if (!modsDir.exists()) {
+            modsDir.mkdirs()
+        }
+        fileTree(dir: modsDir, include: "${project.ext.modName.replace(" ", "")}*.jar").each { delete it }
+        def dsStore = new File(modsDir, ".DS_Store")
+        if (dsStore.exists()) {
+            dsStore.delete()
+        }
+    }
+
+    from buildLocation
+    into modsDir
+    include "${jarName}.jar"
+
+    doLast {
+        println "Successfully copied ${jarName}.jar to ${modsDir}"
+    }
+}

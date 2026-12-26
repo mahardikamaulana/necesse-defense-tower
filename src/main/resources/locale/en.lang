@@ -1,0 +1,60 @@
+[object]
+defensetowerfrost_t1=Frost Tower I
+defensetowerfrost_t2=Frost Tower II
+defensetowerfrost_t3=Frost Tower III
+defensetowerfire_t1=Fire Tower I
+defensetowerfire_t2=Fire Tower II
+defensetowerfire_t3=Fire Tower III
+defensetowerpoison_t1=Poison Tower I
+defensetowerpoison_t2=Poison Tower II
+defensetowerpoison_t3=Poison Tower III
+defensetowercannonball_t1=Cannon Tower I
+defensetowercannonball_t2=Cannon Tower II
+defensetowercannonball_t3=Cannon Tower III
+defensetowermagic_t1=Magic Tower I
+defensetowermagic_t2=Magic Tower II
+defensetowermagic_t3=Magic Tower III
+defensetowerbullet_t1=Bullet Tower I
+defensetowerbullet_t2=Bullet Tower II
+defensetowerbullet_t3=Bullet Tower III
+defensetowerstorm_t1=Storm Tower I
+defensetowerstorm_t2=Storm Tower II
+defensetowerstorm_t3=Storm Tower III
+defensetowervortex_t1=Vortex Tower I
+defensetowervortex_t2=Vortex Tower II
+defensetowervortex_t3=Vortex Tower III
+defensetowerweb_t1=Web Tower I
+defensetowerweb_t2=Web Tower II
+defensetowerweb_t3=Web Tower III
+defensetowersanctuary_t1=Sanctuary Tower I
+defensetowersanctuary_t2=Sanctuary Tower II
+defensetowersanctuary_t3=Sanctuary Tower III
+
+[item]
+anyincursionbar=Nightsteel/Spiderite
+anydeepbar=Any Deep Biome Bar
+
+[itemtooltip]
+defensetowertip=A tower to help you defend your base! (also a lighthouse)
+
+[defensetower]
+attackstats=Damage: <damage>
+attacktype=Damage Type: <type>
+attackspeed=Attack Speed: <speed>/sec
+rangestats=Attack distance: <range> tiles
+pressshift=Press [input=invquickmove] to show more details
+type_frost=Frost
+type_fire=Fire
+type_poison=Poison
+type_cannonball=Explosion
+type_magic=Magic
+type_bullet=Bullet
+type_storm=Lightning
+type_vortex=Vortex
+type_web=Web
+effect_storm=Hits up to <amount> enemies, weaker with each jump
+effect_vortex=Pulls enemies from <amount> tiles
+effect_web=Webs per shot: <amount>, slowing enemies
+healstats=Heals <percent>% of max health every <seconds> sec
+healrange=Healing distance: <range> tiles
+healnostack=Several of these towers do not heal faster

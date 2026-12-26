@@ -1,0 +1,60 @@
+[object]
+defensetowerfrost_t1=Torre de Hielo I
+defensetowerfrost_t2=Torre de Hielo II
+defensetowerfrost_t3=Torre de Hielo III
+defensetowerfire_t1=Torre de Fuego I
+defensetowerfire_t2=Torre de Fuego II
+defensetowerfire_t3=Torre de Fuego III
+defensetowerpoison_t1=Torre de Veneno I
+defensetowerpoison_t2=Torre de Veneno II
+defensetowerpoison_t3=Torre de Veneno III
+defensetowercannonball_t1=Torre de Cañón I
+defensetowercannonball_t2=Torre de Cañón II
+defensetowercannonball_t3=Torre de Cañón III
+defensetowermagic_t1=Torre Mágica I
+defensetowermagic_t2=Torre Mágica II
+defensetowermagic_t3=Torre Mágica III
+defensetowerbullet_t1=Torre de Balas I
+defensetowerbullet_t2=Torre de Balas II
+defensetowerbullet_t3=Torre de Balas III
+defensetowerstorm_t1=Torre de Tormenta I
+defensetowerstorm_t2=Torre de Tormenta II
+defensetowerstorm_t3=Torre de Tormenta III
+defensetowervortex_t1=Torre de Vórtice I
+defensetowervortex_t2=Torre de Vórtice II
+defensetowervortex_t3=Torre de Vórtice III
+defensetowerweb_t1=Torre de Telarañas I
+defensetowerweb_t2=Torre de Telarañas II
+defensetowerweb_t3=Torre de Telarañas III
+defensetowersanctuary_t1=Torre Santuario I
+defensetowersanctuary_t2=Torre Santuario II
+defensetowersanctuary_t3=Torre Santuario III
+
+[item]
+anyincursionbar=Acero sombrío/Aracnita
+anydeepbar=Cualquier lingote de bioma profundo
+
+[itemtooltip]
+defensetowertip=¡Una torre para ayudarte a defender tu base! (también un faro)
+
+[defensetower]
+attackstats=Daño: <damage>
+attacktype=Tipo de Daño: <type>
+attackspeed=Velocidad de Ataque: <speed>/seg
+rangestats=Distancia de ataque: <range> azulejos
+pressshift=Presiona [input=invquickmove] para mostrar más detalles
+type_frost=Hielo
+type_fire=Fuego
+type_poison=Veneno
+type_cannonball=Explosión
+type_magic=Magia
+type_bullet=Bala
+type_storm=Rayo
+type_vortex=Vórtice
+type_web=Telaraña
+effect_storm=Golpea hasta a <amount> enemigos, más débil con cada salto
+effect_vortex=Atrae enemigos desde <amount> azulejos
+effect_web=Telarañas por disparo: <amount>, ralentizan a los enemigos
+healstats=Cura <percent>% de la salud máxima cada <seconds> seg
+healrange=Distancia de curación: <range> azulejos
+healnostack=Varias de estas torres no curan más rápido
