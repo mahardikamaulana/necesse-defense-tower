@@ -60,7 +60,7 @@ Values are for tier 1 / 2 / 3, as in the game's tooltips.
 
 ### Build
 
-You need Necesse installed through Steam and JDK 17 or newer.
+You need Necesse installed through Steam and JDK 17 or newer (tested with 17 and 25).
 
 ```sh
 ./gradlew buildModJar   # writes the jar to build/jar
