@@ -8,6 +8,9 @@ Ten kinds of defense towers in three tiers, for **Necesse 1.4.1** on the stable 
 
 ## For server owners
 
+> [!WARNING]
+> **Use the stable build for a dedicated server.** On the new renderer beta, the dedicated server crashes while creating a world, even without any mods (checked on 27 December 2026). That is a bug in the game. Hosting a world from inside the game works on both builds.
+
 ### Install
 
 1. Put the jar in the server's `mods` folder. New mods are enabled automatically.
@@ -57,7 +60,7 @@ Values are for tier 1 / 2 / 3, as in the game's tooltips.
 
 ### Build
 
-You need Necesse installed through Steam and JDK 17.
+You need Necesse installed through Steam and JDK 17 or newer.
 
 ```sh
 ./gradlew buildModJar   # writes the jar to build/jar
@@ -65,8 +68,7 @@ You need Necesse installed through Steam and JDK 17.
 ./gradlew runDevClient  # starts the game with the mod and cheats
 ```
 
-- `gradle.properties` points to a Homebrew JDK. On other systems, change or remove the `org.gradle.java.home` line.
-- Game not found? Add `-PgameDirectory="<folder with Necesse.jar>"`.
+Game not found? Add `-PgameDirectory="<folder with Necesse.jar>"`.
 
 ### Where things are
 
@@ -97,3 +99,9 @@ Bug reports and pull requests are welcome in [Issues](https://github.com/mahardi
 ## Credits
 
 Based on [Defense Tower 2.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3714157364) by Wildwasabi, which continues the original [Defense Tower](https://steamcommunity.com/sharedfiles/filedetails/?id=2830717128) by Chipmunks. The idea and the first six kinds of towers come from their mods. The textures are new and made for this mod.
+
+## License
+
+[MIT](LICENSE). You can use, change and share this mod, also in your own mods, as long as you credit Xeraphire by keeping the copyright notice.
+
+This covers the work done for Defense Tower 3.0. What comes from the earlier mods belongs to Wildwasabi and Chipmunks, so please credit them too.
