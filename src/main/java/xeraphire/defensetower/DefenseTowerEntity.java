@@ -156,7 +156,7 @@ public class DefenseTowerEntity extends ObjectEntity {
     }
 
     private boolean shouldHeal(Mob mob) {
-        return this.reaches(mob) && canHeal(mob) && !this.isHealedByOther(mob);
+        return this.reaches(mob) && canHeal(mob) && !this.isHealedByEnoughOthers(mob);
     }
 
     private boolean reaches(Mob mob) {
@@ -167,14 +167,16 @@ public class DefenseTowerEntity extends ObjectEntity {
         return !mob.isHostile && !mob.removed() && mob.getHealth() > 0 && mob.getHealth() < mob.getMaxHealth();
     }
 
-    /** Sanctuaries do not stack: of all that reach a mob, only one of the highest tier heals it. */
-    private boolean isHealedByOther(Mob mob) {
+    /** Of all Sanctuaries that reach a mob, only the best few heal it. */
+    private boolean isHealedByEnoughOthers(Mob mob) {
         int maxRange = TowerType.SANCTUARY.getAttackDistance(TowerType.TIERS) / 32 + 2;
         // The position is in level pixels, whatever the name says.
         return this.getLevel().entityManager.objectEntities.streamInRegionsInTileRange(mob.getX(), mob.getY(), maxRange)
                 .filter(entity -> entity != this && entity instanceof DefenseTowerEntity && !entity.removed())
                 .map(entity -> (DefenseTowerEntity)entity)
-                .anyMatch(other -> other.tower.type == TowerType.SANCTUARY && other.goesBefore(this) && other.reaches(mob));
+                .filter(other -> other.tower.type == TowerType.SANCTUARY && other.goesBefore(this) && other.reaches(mob))
+                .limit(TowerType.MAX_SANCTUARIES)
+                .count() == TowerType.MAX_SANCTUARIES;
     }
 
     private boolean goesBefore(DefenseTowerEntity other) {

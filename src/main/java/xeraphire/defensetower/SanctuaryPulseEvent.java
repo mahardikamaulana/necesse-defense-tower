@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import necesse.engine.sound.SoundEffect;
 import necesse.engine.sound.SoundManager;
+import necesse.engine.util.GameRandom;
 import necesse.entity.levelEvent.explosionEvent.splashEvent.HealSplashEvent;
 import necesse.entity.levelEvent.mobAbilityLevelEvent.MobHealthChangeEvent;
 import necesse.entity.mobs.GameDamage;
@@ -13,17 +14,17 @@ import necesse.gfx.GameResources;
 /** A wave that heals the players and settlers the tower chose. */
 public class SanctuaryPulseEvent extends HealSplashEvent {
     private List<Mob> targets;
-    private int percent;
+    private int permille;
 
     public SanctuaryPulseEvent() {
         this.isLiquid = false;
     }
 
-    public SanctuaryPulseEvent(float x, float y, int range, List<Mob> targets, int percent) {
+    public SanctuaryPulseEvent(float x, float y, int range, List<Mob> targets, int permille) {
         super(x, y, range, new GameDamage(0.0f), 0.0f, null);
         this.isLiquid = false;
         this.targets = targets;
-        this.percent = percent;
+        this.permille = permille;
     }
 
     @Override
@@ -38,8 +39,11 @@ public class SanctuaryPulseEvent extends HealSplashEvent {
 
     @Override
     protected void onMobWasHit(Mob target, float distance) {
-        int heal = Math.max(1, Math.round(target.getMaxHealth() * this.percent / 100.0f));
-        this.level.entityManager.events.add(new MobHealthChangeEvent(target, heal));
+        // Often less than one health, so the rest is a chance for one more.
+        int heal = (int)(target.getMaxHealth() * this.permille / 1000.0f + GameRandom.globalRandom.nextFloat());
+        if (heal > 0) {
+            this.level.entityManager.events.add(new MobHealthChangeEvent(target, heal));
+        }
     }
 
     @Override

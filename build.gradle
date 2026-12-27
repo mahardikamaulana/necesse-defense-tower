@@ -7,7 +7,7 @@ plugins {
 // To change the project name, edit settings.gradle
 project.ext.modID = "xeraphire.defensetower3" // The unique id of your mod (lowercase, letters/numbers/dots)
 project.ext.modName = "Defense Tower 3.0" // The display name of your mod
-project.ext.modVersion = "3.0.0" // Your current build's version
+project.ext.modVersion = "3.1.0" // Your current build's version
 project.ext.gameVersion = "1.4.1" // The target game version
 project.ext.modDescription = "Ten kinds of towers in three tiers that defend your base. Based on Defense Tower 2.0 by Wildwasabi and the original by Chipmunks."
 project.ext.author = "Xeraphire"

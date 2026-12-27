@@ -57,4 +57,4 @@ effect_vortex=Atrae enemigos desde <amount> azulejos
 effect_web=Telarañas por disparo: <amount>, ralentizan a los enemigos
 healstats=Cura <percent>% de la salud máxima cada <seconds> seg
 healrange=Distancia de curación: <range> azulejos
-healnostack=Varias de estas torres no curan más rápido
+healstack=Hasta <amount> de estas torres se suman

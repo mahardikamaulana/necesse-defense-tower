@@ -57,4 +57,4 @@ effect_vortex=Pulls enemies from <amount> tiles
 effect_web=Webs per shot: <amount>, slowing enemies
 healstats=Heals <percent>% of max health every <seconds> sec
 healrange=Healing distance: <range> tiles
-healnostack=Several of these towers do not heal faster
+healstack=Up to <amount> of these towers add up

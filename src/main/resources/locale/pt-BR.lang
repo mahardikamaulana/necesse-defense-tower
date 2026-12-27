@@ -57,4 +57,4 @@ effect_vortex=Puxa inimigos a até <amount> blocos
 effect_web=Teias por disparo: <amount>, deixam os inimigos lentos
 healstats=Cura <percent>% da vida máxima a cada <seconds> seg
 healrange=Distância de cura: <range> blocos
-healnostack=Várias dessas torres não curam mais rápido
+healstack=Até <amount> dessas torres se somam

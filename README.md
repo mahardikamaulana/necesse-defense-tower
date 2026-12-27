@@ -54,7 +54,7 @@ Values are for tier 1 / 2 / 3, as in the game's tooltips.
 | Storm | 20 / 50 / 130 | 0.67 / 0.8 / 1 | 14 | Jumps to up to 3 / 5 / 7 enemies, weaker each time |
 | Vortex | 10 / 20 / 60 | 0.25 / 0.29 / 0.33 | 14 | Pulls enemies from 4 / 6 / 8 tiles, not through walls |
 | Web | 10 / 20 / 60 | 0.33 / 0.4 / 0.5 | 14 | 1 / 3 / 4 webs that slow, each hurts an enemy once |
-| Sanctuary | none | every 5 seconds | 8 / 10 / 12 | Heals players and settlers by 2 / 3 / 5% of max health, does not stack |
+| Sanctuary | none | every 5 seconds | 8 / 10 / 12 | Heals players and settlers by 0.4 / 0.6 / 1% of max health. Up to 5 add up |
 
 ## For developers
 

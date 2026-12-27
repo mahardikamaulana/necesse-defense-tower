@@ -57,4 +57,4 @@ effect_vortex=Attire les ennemis à <amount> tuiles
 effect_web=Toiles par tir: <amount>, ralentissent les ennemis
 healstats=Soigne <percent>% de la santé max toutes les <seconds> sec
 healrange=Distance de soin: <range> tuiles
-healnostack=Plusieurs de ces tours ne soignent pas plus vite
+healstack=Jusqu'à <amount> de ces tours se cumulent

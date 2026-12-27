@@ -11,9 +11,11 @@ public enum TowerType {
     STORM("storm", 512, 0, new float[]{20, 50, 130}, new int[]{1500, 1250, 1000}, new int[]{3, 5, 7}),
     VORTEX("vortex", 512, 0, new float[]{10, 20, 60}, new int[]{4000, 3500, 3000}, new int[]{4, 6, 8}),
     WEB("web", 512, 0, new float[]{10, 20, 60}, new int[]{3000, 2500, 2000}, new int[]{1, 3, 4}),
-    SANCTUARY("sanctuary", new int[]{320, 384, 448}, 0, new float[]{0, 0, 0}, new int[]{5000, 5000, 5000}, new int[]{2, 3, 5});
+    SANCTUARY("sanctuary", new int[]{320, 384, 448}, 0, new float[]{0, 0, 0}, new int[]{5000, 5000, 5000}, new int[]{4, 6, 10});
 
     public static final int TIERS = 3;
+    /** This many Sanctuaries add up on one mob. Below 250 health, five of tier 3 heal less than a basic Health Potion every 30 seconds. */
+    public static final int MAX_SANCTUARIES = 5;
     public static final int COUNT = values().length;
 
     public final String id;
@@ -60,7 +62,7 @@ public enum TowerType {
         return this.effectAmount != null;
     }
 
-    /** Storm: mobs hit. Vortex: tiles it pulls from. Web: webs per shot. Sanctuary: percent of max health. */
+    /** Storm: mobs hit. Vortex: tiles it pulls from. Web: webs per shot. Sanctuary: tenths of a percent of max health. */
     public int getEffectAmount(int tier) {
         return this.effectAmount == null ? 0 : this.effectAmount[tier - 1];
     }

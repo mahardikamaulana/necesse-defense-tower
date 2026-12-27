@@ -179,9 +179,9 @@ public class DefenseTowerObject extends DefenseTowerBaseObject {
     public List<String> getStatLines() {
         List<String> lines = new ArrayList<>();
         if (this.type == TowerType.SANCTUARY) {
-            lines.add(Localization.translate("defensetower", "healstats", "percent", this.type.getEffectAmount(this.tier), "seconds", this.type.getCooldown(this.tier) / 1000));
+            lines.add(Localization.translate("defensetower", "healstats", "percent", String.format("%.1f", this.type.getEffectAmount(this.tier) / 10.0f), "seconds", this.type.getCooldown(this.tier) / 1000));
             lines.add(Localization.translate("defensetower", "healrange", "range", this.getRangeTiles()));
-            lines.add(Localization.translate("defensetower", "healnostack"));
+            lines.add(Localization.translate("defensetower", "healstack", "amount", TowerType.MAX_SANCTUARIES));
             return lines;
         }
         lines.add(Localization.translate("defensetower", "attackstats", "damage", (int)this.type.getDamage(this.tier)));
