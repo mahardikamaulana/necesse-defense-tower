@@ -1,5 +1,6 @@
 package xeraphire.defensetower;
 
+/** The order is also the order of the sprites in both texture sheets. */
 public enum TowerType {
     FROST("frost", 420, 25, new float[]{10, 25, 50}, new int[]{300, 200, 100}),
     FIRE("fire", 420, 25, new float[]{10, 25, 50}, new int[]{300, 200, 100}),
@@ -13,6 +14,7 @@ public enum TowerType {
     SANCTUARY("sanctuary", new int[]{320, 384, 448}, 0, new float[]{0, 0, 0}, new int[]{5000, 5000, 5000}, new int[]{2, 3, 5});
 
     public static final int TIERS = 3;
+    public static final int COUNT = values().length;
 
     public final String id;
     public final String projectileStringID;

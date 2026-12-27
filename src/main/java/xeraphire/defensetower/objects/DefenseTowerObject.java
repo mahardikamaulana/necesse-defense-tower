@@ -11,13 +11,15 @@ import necesse.engine.registries.ObjectRegistry;
 import necesse.entity.mobs.PlayerMob;
 import necesse.entity.objectEntity.ObjectEntity;
 import necesse.gfx.camera.GameCamera;
-import necesse.gfx.drawOptions.texture.TextureDrawOptionsEnd;
+import necesse.gfx.drawOptions.texture.SharedTextureDrawOptions;
 import necesse.gfx.drawables.LevelSortedDrawable;
 import necesse.gfx.drawables.OrderableDrawables;
+import necesse.gfx.gameTexture.GameSprite;
 import necesse.gfx.gameTexture.GameTexture;
 import necesse.gfx.gameTooltips.ListGameTooltips;
 import necesse.inventory.InventoryItem;
-import necesse.level.gameObject.ObjectDamagedTextureArray;
+import necesse.inventory.item.Item;
+import necesse.inventory.item.placeableItem.objectItem.ObjectItem;
 import necesse.level.maps.Level;
 import necesse.level.maps.light.GameLight;
 import necesse.level.maps.multiTile.MultiTile;
@@ -27,10 +29,27 @@ import xeraphire.defensetower.TowerType;
 
 /** The left half of a tower, which holds the tower's entity. */
 public class DefenseTowerObject extends DefenseTowerBaseObject {
+    /** All towers share one sheet: 5 x 2 towers, then a row with the lit lanterns and the marks of the three tiers. */
+    private static final int SPRITE_WIDTH = 64;
+    private static final int SPRITE_HEIGHT = 128;
+    private static final int SHEET_COLUMNS = 5;
+    private static final int BASE_HEIGHT = 32;
+    private static final int BASE_ROW = 8;
+    /**
+     * Below that are the looping effects: a row of frames for each tower of tier 2, then of tier 3.
+     * They are stored at half size and reach 8 pixels left and right of the tower and 16 above it.
+     */
+    private static final int EFFECTS_Y = 288;
+    private static final int EFFECT_SIZE = 40;
+    private static final int EFFECT_FRAMES = 8;
+    private static final int EFFECT_FRAME_TIME = 110;
+    /** Effects glow in the dark, brighter for tier 3. Only the bullet tower's do not, they are mostly metal. */
+    private static final float[] EFFECT_MIN_LIGHT = {0.0f, 60.0f, 110.0f};
+
     public final TowerType type;
     public final int tier;
     private int rightID;
-    private ObjectDamagedTextureArray texture;
+    private GameTexture texture;
     private GameTileRange range;
 
     protected DefenseTowerObject(TowerType type, int tier) {
@@ -68,12 +87,22 @@ public class DefenseTowerObject extends DefenseTowerBaseObject {
     @Override
     public void loadTextures() {
         super.loadTextures();
-        this.texture = ObjectDamagedTextureArray.loadAndApplyOverlay(this, "objects/defensetower_" + this.type.id);
+        this.texture = GameTexture.fromFile("objects/defensetowers");
     }
 
     @Override
     public GameTexture generateItemTexture() {
-        return GameTexture.fromFile("items/defensetower_" + this.type.id);
+        return GameTexture.fromFile("items/defensetowers");
+    }
+
+    @Override
+    public Item generateNewObjectItem() {
+        return new ObjectItem(this) {
+            @Override
+            public GameSprite getItemSprite(InventoryItem item, PlayerMob perspective) {
+                return new GameSprite(this.itemTexture, DefenseTowerObject.this.type.ordinal(), DefenseTowerObject.this.tier - 1, 32);
+            }
+        };
     }
 
     @Override
@@ -81,8 +110,10 @@ public class DefenseTowerObject extends DefenseTowerBaseObject {
         GameLight light = level.getLightLevel(tileX, tileY);
         int drawX = camera.getTileDrawX(tileX);
         int drawY = camera.getTileDrawY(tileY);
-        GameTexture texture = this.texture.getDamagedTexture(this, level, tileX, tileY);
-        TextureDrawOptionsEnd options = texture.initDraw().sprite(this.isLit(level, tileX, tileY) ? 1 : 0, 0, 64, texture.getHeight()).light(light).pos(drawX, drawY - texture.getHeight() + 32);
+        SharedTextureDrawOptions options = new SharedTextureDrawOptions(this.texture).addObjectDamageOverlay(this, level, tileX, tileY);
+        this.addSprites(options, this.isLit(level, tileX, tileY), drawX, drawY);
+        options.forEachDraw(sprite -> sprite.light(light));
+        SharedTextureDrawOptions effect = this.tier == 1 ? null : this.getEffect(level, tileX, tileY, light, drawX, drawY);
         list.add(new LevelSortedDrawable(this, tileX, tileY) {
             @Override
             public int getSortY() {
@@ -92,14 +123,41 @@ public class DefenseTowerObject extends DefenseTowerBaseObject {
             @Override
             public void draw(TickManager tickManager) {
                 options.draw();
+                if (effect != null) {
+                    effect.draw();
+                }
             }
         });
     }
 
     @Override
     public void drawPreview(Level level, int tileX, int tileY, int rotation, float alpha, PlayerMob player, GameCamera camera) {
-        GameTexture texture = this.texture.getDamagedTexture(0.0f);
-        texture.initDraw().sprite(0, 0, 64, texture.getHeight()).alpha(alpha).draw(camera.getTileDrawX(tileX), camera.getTileDrawY(tileY) - texture.getHeight() + 32);
+        SharedTextureDrawOptions options = new SharedTextureDrawOptions(this.texture);
+        this.addSprites(options, false, camera.getTileDrawX(tileX), camera.getTileDrawY(tileY));
+        options.forEachDraw(sprite -> sprite.alpha(alpha)).draw();
+    }
+
+    /** One more sprite from the same sheet. It is separate from the tower because damage cracks should not cover it. */
+    private SharedTextureDrawOptions getEffect(Level level, int tileX, int tileY, GameLight light, int drawX, int drawY) {
+        // Neighbours start at different frames.
+        int frame = (int)Math.floorMod(level.getWorldEntity().getTime() / EFFECT_FRAME_TIME + tileX * 3L + tileY * 5L, (long)EFFECT_FRAMES);
+        int x = frame * EFFECT_SIZE;
+        int y = EFFECTS_Y + ((this.tier - 2) * TowerType.COUNT + this.type.ordinal()) * EFFECT_SIZE;
+        SharedTextureDrawOptions options = new SharedTextureDrawOptions(this.texture);
+        options.addSection(x, x + EFFECT_SIZE, y, y + EFFECT_SIZE)
+                .size(EFFECT_SIZE * 2, EFFECT_SIZE * 2)
+                .light(this.type == TowerType.BULLET ? light : light.minLevelCopy(EFFECT_MIN_LIGHT[this.tier - 1]))
+                .pos(drawX - 8, drawY - SPRITE_HEIGHT + BASE_HEIGHT - 16);
+        return options;
+    }
+
+    private void addSprites(SharedTextureDrawOptions options, boolean lit, int drawX, int drawY) {
+        int index = this.type.ordinal();
+        options.addSprite(index % SHEET_COLUMNS, index / SHEET_COLUMNS, SPRITE_WIDTH, SPRITE_HEIGHT).pos(drawX, drawY - SPRITE_HEIGHT + BASE_HEIGHT);
+        if (lit) {
+            options.addSprite(0, BASE_ROW, SPRITE_WIDTH, BASE_HEIGHT).pos(drawX, drawY);
+        }
+        options.addSprite(this.tier, BASE_ROW, SPRITE_WIDTH, BASE_HEIGHT).pos(drawX, drawY);
     }
 
     @Override

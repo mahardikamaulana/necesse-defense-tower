@@ -2,7 +2,7 @@
 
 Defense towers for **Necesse 1.4.1**. Works on both the stable build and the new renderer beta.
 
-Ten kinds of towers, each in three tiers, crafted at a Workstation. They shoot the closest hostile mob, over walls, fences and doors. Vortex aims at the biggest crowd instead, and its pull does not go through walls. Connect a wire to use a tower as a lighthouse. Hold the quick move key (Shift) over a tower to see its stats and range.
+Ten kinds of towers, each in three tiers, crafted at a Workstation. They shoot the closest hostile mob, over walls, fences and doors. Vortex aims at the biggest crowd instead, and its pull does not go through walls. Connect a wire to use a tower as a lighthouse. Hold the quick move key (Shift) over a tower to see its stats and range. Every kind has its own look, and the marks on its base show the tier. Tier 2 towers are animated, tier 3 towers even more, and they glow in the dark.
 
 The mod also speeds up how the game updates light, for torches and lamps too. It is the same light engine as in Let there be Light!, and both mods work together.
 
@@ -31,4 +31,4 @@ Disable the old mod first, the game stops with a message if both are enabled. To
 
 ## Credits
 
-Based on [Defense Tower 2.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3714157364) by Wildwasabi, which continues the original Defense Tower by Chipmunks. The textures are from their mod.
+Based on [Defense Tower 2.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3714157364) by Wildwasabi, which continues the original Defense Tower by Chipmunks. The tower textures are new and made for this mod.
